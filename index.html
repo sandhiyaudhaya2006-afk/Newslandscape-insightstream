@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News Landscape</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #828fa2;
+            color: #979696;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #ffcbcb;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .logo i {
+            font-size: 32px;
+            color: #3498db;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: rgb(255, 203, 203);
+            border-radius: 30px;
+            padding: 8px 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            width: 300px;
+        }
+
+        .search-bar input {
+            border: none;
+            outline: none;
+            padding: 8px;
+            width: 100%;
+            font-size: 16px;
+        }
+
+        .search-bar i {
+            color: #9bdde1;
+        }
+
+        .categories {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .category-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 30px;
+            background: rgb(255, 192, 192);
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .category-btn:hover {
+            background: #2fd8e1;
+            color: white;
+        }
+
+        .category-btn.active {
+            background: #2fd8e1;
+            color: white;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .news-card:hover .card-img img {
+            transform: scale(1.05);
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-category {
+            display: inline-block;
+            background: #eaf6ff;
+            color: #3498db;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #192939;
+        }
+
+        .card-excerpt {
+            color: #3c4c4e;
+            font-size: 14px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #f1f1f1;
+            padding-top: 15px;
+        }
+
+        .card-date {
+            color: #95a5a6;
+            font-size: 13px;
+        }
+
+        .card-read-more {
+            color: #66c2ff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .card-read-more:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+            color: #405051;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .search-bar {
+                width: 100%;
+            }
+            
+            .categories {
+                gap: 10px;
+            }
+            
+            .category-btn {
+                padding: 8px 16px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-newspaper"></i>
+                <h1>News of the NEWS</h1>
+            </div>
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search for news...">
+            </div>
+        </header>
+
+        <div class="categories">
+            <button class="category-btn active">All News</button>
+            <button class="category-btn">Politics</button>
+            <button class="category-btn">Technology</button>
+            <button class="category-btn">Business</button>
+            <button class="category-btn">Health</button>
+            <button class="category-btn">Entertainment</button>
+            <button class="category-btn">Sports</button>
+            <button class="category-btn">Science</button>
+        </div>
+
+        
+        <div class="news-grid">
+            <!-- News cards will be generated here -->
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 News Landscape. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Sample news data
+        const newsData = [
+            {
+                title: "Global Summit Addresses Climate Change Concerns",
+                category: "Politics",
+                excerpt: "World leaders gather to discuss new policies aimed at reducing carbon emissions by 2030.",
+                image: "https://picsum.photos/600/400?random=1",
+                date: "Oct 15, 2023"
+            },
+            {
+                title: "New AI Model Breaks Performance Records",
+                category: "Technology",
+                excerpt: "Researchers unveil a groundbreaking artificial intelligence system that outperforms humans in complex problem solving.",
+                image: "https://picsum.photos/600/400?random=2",
+                date: "Oct 14, 2023"
+            },
+            {
+                title: "Stock Markets Reach All-Time High",
+                category: "Business",
+                excerpt: "Major indices surge as economic recovery continues to exceed expectations.",
+                image: "https://picsum.photos/600/400?random=3",
+                date: "Oct 14, 2023"
+            },
+            {
+                title: "Breakthrough in Cancer Treatment Research",
+                category: "Health",
+                excerpt: "Scientists announce promising results from clinical trials of a novel therapy approach.",
+                image: "https://picsum.photos/600/400?random=4",
+                date: "Oct 13, 2023"
+            },
+            {
+                title: "Award-Winning Film Director Announces New Project",
+                category: "Entertainment",
+                excerpt: "The acclaimed filmmaker reveals details about an upcoming historical drama series.",
+                image: "https://picsum.photos/600/400?random=5",
+                date: "Oct 13, 2023"
+            },
+            {
+                title: "National Team Qualifies for World Championship",
+                category: "Sports",
+                excerpt: "After a thrilling match, the team secures its place in the international tournament.",
+                image: "https://picsum.photos/600/400?random=6",
+                date: "Oct 12, 2023"
+            },
+            {
+                title: "Astronomers Discover Earth-like Exoplanet",
+                category: "Science",
+                excerpt: "New telescope data reveals a planet in the habitable zone of a nearby star.",
+                image: "https://picsum.photos/600/400?random=7",
+                date: "Oct 12, 2023"
+            },
+            {
+                title: "Local Elections Show Record Voter Turnout",
+                category: "Politics",
+                excerpt: "Citizens participate in unprecedented numbers for midterm elections.",
+                image: "https://picsum.photos/600/400?random=8",
+                date: "Oct 11, 2023"
+            },
+            {
+                title: "Tech Giant Unveils New Smartphone Line",
+                category: "Technology",
+                excerpt: "The latest devices feature revolutionary camera technology and extended battery life.",
+                image: "https://picsum.photos/600/400?random=9",
+                date: "Oct 11, 2023"
+            }
+        ];
+
+        // DOM elements
+        const newsGrid = document.querySelector('.news-grid');
+        const categoryButtons = document.querySelectorAll('.category-btn');
+        const searchInput = document.querySelector('.search-bar input');
+
+        // Display news function
+        function displayNews(newsItems) {
+            newsGrid.innerHTML = '';
+            
+            newsItems.forEach(item => {
+                const newsCard = document.createElement('div');
+                newsCard.className = 'news-card';
+                
+                newsCard.innerHTML = `
+                    <div class="card-img">
+                        <img src="${item.image}" alt="${item.title}">
+                    </div>
+                    <div class="card-content">
+                        <span class="card-category">${item.category}</span>
+                        <h3 class="card-title">${item.title}</h3>
+                        <p class="card-excerpt">${item.excerpt}</p>
+                        <div class="card-footer">
+                            <span class="card-date">${item.date}</span>
+                            <a href="#" class="card-read-more">Read more <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                `;
+                
+                newsGrid.appendChild(newsCard);
+            });
+        }
+
+        // Filter news by category
+        function filterNewsByCategory(category) {
+            if (category === 'All News') {
+                displayNews(newsData);
+            } else {
+                const filteredNews = newsData.filter(item => item.category === category);
+                displayNews(filteredNews);
+            }
+        }
+
+        // Search news function
+        function searchNews() {
+            const searchTerm = searchInput.value.toLowerCase();
+            
+            if (searchTerm.trim() === '') {
+                displayNews(newsData);
+                return;
+            }
+            
+            const filteredNews = newsData.filter(item => 
+                item.title.toLowerCase().includes(searchTerm) || 
+                item.excerpt.toLowerCase().includes(searchTerm) ||
+                item.category.toLowerCase().includes(searchTerm)
+            );
+            
+            displayNews(filteredNews);
+        }
+
+        // Event listeners
+        categoryButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                categoryButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                // Filter news by category
+                filterNewsByCategory(button.textContent);
+            });
+        });
+
+        searchInput.addEventListener('input', searchNews);
+
+        // Initialize the page with all news
+        displayNews(newsData);
+    </script>
+</body>
+</html>
